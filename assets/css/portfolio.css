@@ -19,6 +19,20 @@ body {
   letter-spacing: 0.005em;
 }
 
+body::after {
+  background: linear-gradient(90deg, #71e1c0, #a5f0d8);
+  content: "";
+  height: 2px;
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  z-index: 9999;
+}
+
 a {
   color: inherit;
 }
@@ -129,6 +143,19 @@ a:hover {
   border-radius: 50%;
   background: #71e1c0;
   box-shadow: 0 0 14px rgba(113, 225, 192, 0.85);
+  animation: status-pulse 2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(113, 225, 192, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(113, 225, 192, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(113, 225, 192, 0);
+  }
 }
 
 .hero h1 {
@@ -219,7 +246,25 @@ a:hover {
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
+}
+
+.button .bi-arrow-up-right,
+.button .bi-download {
+  transition: transform 0.2s ease;
+}
+
+.button:hover .bi-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
+.button:hover .bi-download {
+  transform: translateY(2px);
 }
 
 .button-primary {
@@ -229,6 +274,7 @@ a:hover {
 
 .button-primary:hover {
   background: #9aefd8;
+  box-shadow: 0 8px 24px rgba(113, 225, 192, 0.2);
   color: #0b1220;
 }
 
@@ -238,6 +284,7 @@ a:hover {
 }
 
 .button-quiet:hover {
+  background: rgba(113, 225, 192, 0.07);
   border-color: #71e1c0;
   color: #71e1c0;
 }
@@ -1273,8 +1320,19 @@ a:hover {
 
 .project-card:hover {
   border-color: rgba(113, 225, 192, 0.38);
-  box-shadow: 0 22px 54px rgba(3, 9, 18, 0.28);
-  transform: translateY(-7px);
+  box-shadow: 0 24px 58px rgba(3, 9, 18, 0.34), 0 0 24px rgba(113, 225, 192, 0.08);
+  transform: translateY(-7px) scale(1.01);
+}
+
+.project-card:focus-within {
+  border-color: rgba(113, 225, 192, 0.38);
+  box-shadow: 0 24px 58px rgba(3, 9, 18, 0.34), 0 0 24px rgba(113, 225, 192, 0.08);
+  transform: translateY(-4px);
+}
+
+.project-card:active {
+  transform: translateY(-2px) scale(0.995);
+  transition-duration: 0.12s;
 }
 
 .project-card:hover:before {
@@ -1316,6 +1374,11 @@ a:hover {
 }
 
 .project-card:hover .project-art > :not(.project-index) {
+  filter: saturate(1.08);
+  transform: scale(1.035) rotate(0deg);
+}
+
+.project-card:focus-within .project-art > :not(.project-index) {
   filter: saturate(1.08);
   transform: scale(1.035) rotate(0deg);
 }
@@ -1694,7 +1757,12 @@ a:hover {
   border-color: #71e1c0;
   box-shadow: 0 8px 20px rgba(113, 225, 192, 0.12);
   color: #0b1220;
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.project-github:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.08s;
 }
 
 .project-footer-multi {

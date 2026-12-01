@@ -61,6 +61,10 @@
   let scrollTop = document.querySelector('.scroll-top');
 
   function toggleScrollTop() {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollProgress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+    document.documentElement.style.setProperty('--scroll-progress', String(scrollProgress));
+
     if (scrollTop) {
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
@@ -75,14 +79,16 @@
 
   window.addEventListener('load', toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
+  window.addEventListener('resize', toggleScrollTop);
 
   /**
    * Animation on scroll function and init
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
+      duration: 700,
+      easing: 'ease-out-cubic',
+      offset: 90,
       once: true,
       mirror: false
     });
